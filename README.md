@@ -1,10 +1,10 @@
-# 🏦 Bank Statement Parser - AI-Powered Analysis
+#  Bank Statement Parser - AI-Powered Analysis
 
 A beautiful, modern bank statement parser with **glass morphism UI** designed for **5 major Indian banks** and **credit cards**. Features drag & drop upload, real-time parsing, comprehensive entity extraction, and professional results display.
 
-## ✨ Features
+##  Features
 
-### 🎨 **Beautiful UI**
+###  **Beautiful UI**
 - **Glass morphism design** with frosted glass effects
 - **Drag & drop file upload** with visual feedback
 - **Animated background** with floating particles
@@ -13,7 +13,7 @@ A beautiful, modern bank statement parser with **glass morphism UI** designed fo
 - **Visual entity indicators** with icons and color coding
 - **One-click JSON download** with timestamped filenames
 
-### 🏛️ **Supported Institutions**
+###  **Supported Institutions**
 - **State Bank of India (SBI)**
 - **Bank of Baroda**
 - **Canara Bank**
@@ -21,7 +21,7 @@ A beautiful, modern bank statement parser with **glass morphism UI** designed fo
 - **HDFC Bank**
 - **Credit Card Statements** (Visa, Mastercard, etc.)
 
-### 🔧 **Core Functionality**
+###  **Core Functionality**
 - **Automatic institution detection** from PDF content
 - **5 Core Entity Extraction** (Bank, Account Holder, Account Number, Branch, Current Balance)
 - **Enhanced pattern matching** with fallback extraction
@@ -30,7 +30,7 @@ A beautiful, modern bank statement parser with **glass morphism UI** designed fo
 - **JSON export** with metadata and parsing information
 - **Missing entity detection** with helpful notes
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### **1. Install Dependencies**
 ```bash
@@ -48,7 +48,6 @@ Navigate to: **http://localhost:5000**
 
 ### **4. Upload & Parse**
 - Drag & drop your PDF or click to browse
-- Watch the magic happen! ✨
 - View all 5 core entities with visual indicators
 - Download results as JSON with one click
 
@@ -66,7 +65,7 @@ bank-statement-parser/
 └── README.md              # This file
 ```
 
-## 🎯 Usage
+##  Usage
 
 1. **Upload**: Drag & drop or click to upload PDF (bank statement or credit card)
 2. **Parse**: Automatic institution detection and comprehensive data extraction
@@ -74,7 +73,7 @@ bank-statement-parser/
 4. **Download**: One-click JSON export with metadata and parsing information
 5. **Review**: Check parsing notes for any missing entities
 
-## 🖼️ Customization
+##  Customization
 
 ### **Background Image**
 Add your `background.jpg` to the `static/` folder
@@ -87,7 +86,7 @@ Add bank logos to `static/` folder:
 - `union_logo.jpg`
 - `hdfc_logo.jpg`
 
-## 🔧 Technical Details
+## Technical Details
 
 - **Backend**: Flask with CORS support
 - **Frontend**: Pure HTML/CSS/JavaScript with glass morphism
@@ -95,14 +94,14 @@ Add bank logos to `static/` folder:
 - **File Handling**: Secure upload and temporary storage
 - **Results**: JSON format with comprehensive data
 
-## 📊 Extracted Data
+##  Extracted Data
 
 ### **5 Core Entities** (Always Extracted)
-- **🏛️ Bank**: Institution name and type
-- **👤 Account Holder**: Name of account/card holder
-- **🔢 Account Number**: Account number or card number
-- **🏢 Branch**: Branch name or card type
-- **💰 Current Balance**: Current balance or total due
+- ** Bank**: Institution name and type
+- ** Account Holder**: Name of account/card holder
+- ** Account Number**: Account number or card number
+- ** Branch**: Branch name or card type
+- ** Current Balance**: Current balance or total due
 
 ### **Additional Information**
 - **📅 Statement Period**: Date range of the statement
@@ -111,7 +110,7 @@ Add bank logos to `static/` folder:
 - **ℹ️ Metadata**: Parsing timestamp, file info, version
 - **⚠️ Notes**: Missing entity detection and parsing notes
 
-## 🎨 Why This UI?
+##  Why This UI?
 
 ✅ **Professional** - Custom glass morphism design  
 ✅ **Modern** - Drag & drop, animations, modals  
@@ -119,7 +118,7 @@ Add bank logos to `static/` folder:
 ✅ **Beautiful** - Stunning visual effects  
 ✅ **Responsive** - Works on all devices  
 
-## 🚀 Performance
+##  Performance
 
 - **Fast parsing** with optimized regex patterns and fallback extraction
 - **Comprehensive entity extraction** with 5 core entities guaranteed
@@ -128,7 +127,7 @@ Add bank logos to `static/` folder:
 - **Enhanced error handling** with detailed parsing notes
 - **Credit card support** for Visa, Mastercard, and other card types
 
-## 📱 Mobile Support
+##  Mobile Support
 
 Fully responsive design that works perfectly on:
 - Desktop computers
@@ -136,7 +135,7 @@ Fully responsive design that works perfectly on:
 - Mobile phones
 - All screen sizes
 
-## 🔒 Security
+##  Security
 
 - Secure file upload handling
 - Automatic file cleanup
@@ -144,7 +143,7 @@ Fully responsive design that works perfectly on:
 - CORS protection enabled
 - Input validation and sanitization
 
-## 🆕 What's New in v2.0
+##  What's New in v2.0
 
 ### **Enhanced Entity Extraction**
 - ✅ **5 Core Entities**: Guaranteed extraction of Bank, Account Holder, Account Number, Branch, Current Balance
@@ -163,7 +162,7 @@ Fully responsive design that works perfectly on:
 - ✅ **Error Handling**: More informative error messages and parsing notes
 - ✅ **Code Organization**: Cleaner, more maintainable code structure
 
-## 🧪 Testing
+##  Testing
 
 The parser has been tested with:
 - ✅ Bank statements from all 5 supported banks
@@ -175,4 +174,3 @@ The parser has been tested with:
 
 ---
 
-**Built with ❤️ for modern banking and financial needs**
