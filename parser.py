@@ -1,15 +1,3 @@
-"""
-parser.py
-
-Enhanced PDF statement parser for Indian banks.
-
-- Uses pdfplumber to extract text (recommended).
-- Supports 5 major Indian banks: SBI, Bank of Baroda, Canara Bank, Union Bank of India, HDFC Bank
-- Extracts account details, transaction data, and balance information
-- Bank-specific pattern matching for accurate field extraction
-
-Adapt and extend patterns per bank statement formats.
-"""
 
 import re
 import io
@@ -20,8 +8,7 @@ def extract_text_from_pdf_bytes(pdf_bytes):
     try:
         import pdfplumber
     except Exception as e:
-        # pdfplumber not available; fallback: try to extract plain text by naive approach
-        # This fallback will likely not work for real PDFs — install pdfplumber for robust extraction.
+        
         return ""
     text = ""
     with io.BytesIO(pdf_bytes) as bs:

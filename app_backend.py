@@ -1,7 +1,4 @@
-"""
-Flask backend for Bank Statement Parser
-Connects the beautiful HTML frontend with the Python parser
-"""
+
 
 from flask import Flask, render_template, request, jsonify, send_file
 from flask_cors import CORS
@@ -12,7 +9,7 @@ from parser import extract_fields_from_pdf
 import tempfile
 
 app = Flask(__name__)
-CORS(app)  # Enable CORS for frontend-backend communication
+CORS(app)  
 
 # Configure upload folder
 UPLOAD_FOLDER = 'uploads'

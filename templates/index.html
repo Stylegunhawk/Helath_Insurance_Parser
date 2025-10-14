@@ -654,36 +654,20 @@
     </div>
   </div>
 
-  <!-- Social media buttons -->
+  
   <div class="social-buttons">
-    <a href="#" class="social-button">
-      <div class="icon"><i class="fab fa-facebook-f"></i></div>
-      <span>Facebook</span>
-    </a>
-    <a href="#" class="social-button">
-      <div class="icon"><i class="fab fa-twitter"></i></div>
-      <span>Twitter</span>
-    </a>
-    <a href="#" class="social-button">
-      <div class="icon"><i class="fab fa-instagram"></i></div>
-      <span>Instagram</span>
-    </a>
     <a href="#" class="social-button">
       <div class="icon"><i class="fab fa-github"></i></div>
       <span>GitHub</span>
     </a>
-    <a href="#" class="social-button">
-      <div class="icon"><i class="fab fa-youtube"></i></div>
-      <span>YouTube</span>
-    </a>
   </div>
 
-  <!-- Loading spinner -->
+ 
   <div class="loading" id="loading">
     <div class="spinner"></div>
   </div>
 
-  <!-- Results modal -->
+  
   <div id="resultsModal" class="modal">
     <div class="modal-content">
       <div class="modal-header">
@@ -691,13 +675,12 @@
         <span class="close" onclick="closeModal()">&times;</span>
       </div>
       <div id="modalBody">
-        <!-- Results will be populated here -->
+        
       </div>
     </div>
   </div>
 
   <script>
-    // Create floating particles
     function createParticles() {
       const particlesContainer = document.getElementById('particles');
       const particleCount = 30;
@@ -714,10 +697,7 @@
       }
     }
 
-    // Initialize particles
     createParticles();
-
-    // File handling functions
     function handleFileSelect(event) {
       const file = event.target.files[0];
       if (file) {
@@ -744,8 +724,6 @@
       event.preventDefault();
       event.currentTarget.classList.remove('dragover');
     }
-
-    // Upload file to backend
     async function uploadFile(file) {
       if (!file.name.toLowerCase().endsWith('.pdf')) {
         alert('Please upload a PDF file');
@@ -755,7 +733,6 @@
       const formData = new FormData();
       formData.append('file', file);
 
-      // Show loading
       document.getElementById('loading').style.display = 'block';
 
       try {
@@ -778,10 +755,9 @@
       }
     }
 
-    // Store results globally for download
+
     let currentResults = null;
 
-    // Show results in modal
     function showResults(results, message) {
       currentResults = results; // Store for download
       document.getElementById('modalTitle').textContent = message;
@@ -789,7 +765,7 @@
       const modalBody = document.getElementById('modalBody');
       modalBody.innerHTML = '';
 
-      // Add download button
+   
       const downloadButton = document.createElement('div');
       downloadButton.className = 'result-item';
       downloadButton.style.textAlign = 'center';
@@ -823,7 +799,7 @@
           item.className = 'result-item';
           item.style.borderLeft = '4px solid rgba(0, 255, 0, 0.5)';
           item.innerHTML = `
-            <div class="result-label">🏛️ ${field}</div>
+            <div class="result-label"> ${field}</div>
             <div class="result-value">${results[field]}</div>
           `;
           modalBody.appendChild(item);
@@ -918,19 +894,19 @@
 
     // Button functions
     function showAbout() {
-      alert('🏦 Bank Statement Parser\n\nAI-powered PDF analysis for Indian banks:\n• SBI\n• Bank of Baroda\n• Canara Bank\n• Union Bank of India\n• HDFC Bank\n\nFeatures:\n• Glass morphism UI\n• Real-time parsing\n• Transaction analysis\n• JSON export');
+      alert(' Bank Statement Parser\n\nAI-powered PDF analysis for Indian banks:\n• SBI\n• Bank of Baroda\n• Canara Bank\n• Union Bank of India\n• HDFC Bank\n\nFeatures:\n• Glass morphism UI\n• Real-time parsing\n• Transaction analysis\n• JSON export');
     }
 
     function showSupportedBanks() {
-      alert('🏛️ Supported Banks:\n\n• State Bank of India (SBI)\n• Bank of Baroda (BOB)\n• Canara Bank\n• Union Bank of India\n• HDFC Bank\n\nAll banks are fully supported with optimized parsing patterns!');
+      alert(' Supported Banks:\n\n• State Bank of India (SBI)\n• Bank of Baroda (BOB)\n• Canara Bank\n• Union Bank of India\n• HDFC Bank\n\nAll banks are fully supported with optimized parsing patterns!');
     }
 
     function showDemo() {
-      alert('🎯 Demo Mode\n\nTry uploading a sample PDF to see the parser in action!\n\nSupported formats:\n• PDF bank statements\n• Text-based PDFs (not scanned)\n• All 5 major Indian banks');
+      alert(' Demo Mode\n\nTry uploading a sample PDF to see the parser in action!\n\nSupported formats:\n• PDF bank statements\n• Text-based PDFs (not scanned)\n• All 5 major Indian banks');
     }
 
     function selectBank(bankName) {
-      alert(`🏛️ Selected: ${bankName}\n\nThis bank is fully supported by our parser!\n\nUpload a PDF statement from ${bankName} to get started.`);
+      alert(` Selected: ${bankName}\n\nThis bank is fully supported by our parser!\n\nUpload a PDF statement from ${bankName} to get started.`);
     }
 
     // Close modal when clicking outside
