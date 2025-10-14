@@ -20,7 +20,7 @@
   overflow-x: hidden;
   font-family: 'Montserrat', sans-serif;
 }
-    /* Custom background image layer */
+    
     #bg-image {
       position: fixed;
       top: 0;
@@ -35,7 +35,7 @@
       z-index: -1;
     }
 
-    /* Floating particles */
+    
     .particles {
       position: fixed;
       top: 0;
@@ -70,7 +70,6 @@
       }
     }
 
-    /* Top navigation buttons - properly aligned */
     .top-buttons {
       position: absolute;
       top: 40px;
@@ -138,7 +137,6 @@
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     }
 
-    /* Main title - properly centered */
     .main-title {
       position: absolute;
       top: 40px;
@@ -180,7 +178,6 @@
       }
     }
 
-    /* Bank cards section - properly aligned */
     .bank-cards {
       position: absolute;
       bottom: 90px;
@@ -217,7 +214,6 @@
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
     }
 
-    /* Bank image container */
     .bank-card .bank-image {
       width: 50px;
       height: 50px;
@@ -229,49 +225,47 @@
       transition: all 0.3s ease;
       border: 2px solid rgba(255, 255, 255, 0.3);
     }
-  /* Bank images inside the frosted glass cards */
 
 .bank-card:nth-child(1) {
   background-color: rgba(255, 255, 255, 0.35);
   background-image: url('static/sbi.png');
-  background-size: cover;        /* makes image cover entire card */
-  background-position: center;   /* centers the image */
+  background-size: cover;       
+  background-position: center;  
   background-repeat: no-repeat;
 }
 
 .bank-card:nth-child(2) {
   background-color: rgba(255, 255, 255, 0.35);
   background-image: url('static/bod.png');
-  background-size: cover;        /* makes image cover entire card */
-  background-position: center;   /* centers the image */
+  background-size: cover;        
+  background-position: center;   
   background-repeat: no-repeat;
 }
 
 .bank-card:nth-child(3) {
   background-color: rgba(255, 255, 255, 0.35);
   background-image: url('static/cb.png');
-  background-size: cover;        /* makes image cover entire card */
-  background-position: center;   /* centers the image */
+  background-size: cover;        
+  background-position: center;   
   background-repeat: no-repeat;
 }
 
 .bank-card:nth-child(4) {
   background-color: rgba(255, 255, 255, 0.35);
   background-image: url('static/ub.png');
-  background-size: cover;        /* makes image cover entire card */
-  background-position: center;   /* centers the image */
+  background-size: cover;       
+  background-position: center;   
   background-repeat: no-repeat;
 }
 
 .bank-card:nth-child(5) {
   background-color: rgba(255, 255, 255, 0.35);
   background-image: url('static/hdfc.png');
-  background-size: cover;        /* makes image cover entire card */
-  background-position: center;   /* centers the image */
+  background-size: cover;        
+  background-position: center;   
   background-repeat: no-repeat;
 }
 
-    /* Fallback icon when no image */
 
     .bank-card .icon {
       font-size: 2.5rem;
@@ -305,14 +299,12 @@
       transform: scale(1.2);
     }
 
-    /* Different heights for visual interest - properly aligned */
     .bank-card:nth-child(1) { height: 170px; }
     .bank-card:nth-child(2) { height: 250px; }
     .bank-card:nth-child(3) { height: 120px; }
     .bank-card:nth-child(4) { height: 300px; }
     .bank-card:nth-child(5) { height: 170px; }
 
-    /* Social media buttons */
     .social-buttons {
       position: absolute;
       bottom: 20px;
@@ -438,7 +430,6 @@
       display: none;
     }
 
-    /* Results modal */
     .modal {
       display: none;
       position: fixed;
@@ -514,7 +505,6 @@
       font-weight: 600;
     }
 
-    /* Loading spinner */
     .loading {
       display: none;
       position: fixed;
@@ -537,12 +527,12 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Responsive design */
+    
     @media (max-width: 768px) {
       .main-title h1 {
-    font-size: 4.5rem; /* or 2.5rem for mobile */
+    font-size: 4.5rem; 
     font-weight: 700;
-    font-family: 'Montserrat', sans-serif; /* ensures it overrides Inter */
+    font-family: 'Montserrat', sans-serif; 
 }
       
       .main-title p {
@@ -581,18 +571,14 @@
 </head>
 
 <body>
-  <!-- Custom background image -->
 
   
   <div id="bg-image"></div>
 
-  <!-- Floating particles -->
   <div class="particles" id="particles"></div>
 
-  <!-- Main title -->
   
 
-  <!-- Top left buttons -->
   <div class="top-left">
     <a href="#" class="glass-button" onclick="showAbout()">
       <i class="fas fa-info-circle"></i>
@@ -600,7 +586,6 @@
     </a>
   </div>
 
-  <!-- Top right buttons -->
   <div class="top-buttons">
     <a href="#" class="glass-button" onclick="showSupportedBanks()">
       <i class="fas fa-university"></i>
@@ -608,7 +593,6 @@
     </a>
   </div>
 
-  <!-- Center action buttons -->
   <div class="center-buttons">
     <a href="#" class="glass-button" onclick="document.getElementById('fileInput').click()">
       <i class="fas fa-upload"></i>
@@ -620,9 +604,7 @@
     </a>
   </div>
 
-  <!-- File upload area -->
  
-  <!-- Hidden file input -->
   <input type="file" id="fileInput" accept=".pdf" onchange="handleFileSelect(event)">
 
   <!-- Bank cards section -->
@@ -788,11 +770,9 @@
       `;
       modalBody.appendChild(downloadButton);
 
-      // Add key information first - ensure all 5 core entities are shown
       const coreEntities = ['Bank', 'Account Holder', 'Account Holders Name', 'Account Number', 'Branch', 'Current Balance', 'Balance'];
       const additionalFields = ['Statement Period'];
       
-      // Show core entities with special styling
       coreEntities.forEach(field => {
         if (results[field]) {
           const item = document.createElement('div');
@@ -806,7 +786,6 @@
         }
       });
       
-      // Show additional fields
       additionalFields.forEach(field => {
         if (results[field]) {
           const item = document.createElement('div');
@@ -819,7 +798,6 @@
         }
       });
 
-      // Add transaction summary
       if (results['Total Transactions']) {
         const summary = document.createElement('div');
         summary.className = 'result-item';
@@ -835,7 +813,6 @@
         modalBody.appendChild(summary);
       }
 
-      // Add parsing metadata
       if (results['Parsing Metadata']) {
         const metadata = document.createElement('div');
         metadata.className = 'result-item';
@@ -851,7 +828,6 @@
         modalBody.appendChild(metadata);
       }
 
-      // Add parsing notes if any
       if (results['Parsing Notes']) {
         const notes = document.createElement('div');
         notes.className = 'result-item';
@@ -863,11 +839,9 @@
         modalBody.appendChild(notes);
       }
 
-      // Show modal
       document.getElementById('resultsModal').style.display = 'block';
     }
 
-    // Download results as JSON
     function downloadResults() {
       if (!currentResults) {
         alert('No results to download');
@@ -887,12 +861,10 @@
       URL.revokeObjectURL(url);
     }
 
-    // Close modal
     function closeModal() {
       document.getElementById('resultsModal').style.display = 'none';
     }
 
-    // Button functions
     function showAbout() {
       alert(' Bank Statement Parser\n\nAI-powered PDF analysis for Indian banks:\n• SBI\n• Bank of Baroda\n• Canara Bank\n• Union Bank of India\n• HDFC Bank\n\nFeatures:\n• Glass morphism UI\n• Real-time parsing\n• Transaction analysis\n• JSON export');
     }
@@ -909,7 +881,6 @@
       alert(` Selected: ${bankName}\n\nThis bank is fully supported by our parser!\n\nUpload a PDF statement from ${bankName} to get started.`);
     }
 
-    // Close modal when clicking outside
     window.onclick = function(event) {
       const modal = document.getElementById('resultsModal');
       if (event.target === modal) {
@@ -917,7 +888,6 @@
       }
     }
 
-    // Add some interactive effects
     document.addEventListener('mousemove', function(e) {
       const particles = document.querySelectorAll('.particle');
       const x = e.clientX / window.innerWidth;

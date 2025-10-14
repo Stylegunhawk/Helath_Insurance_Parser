@@ -288,11 +288,11 @@ def extract_transaction_summary(transactions):
     transaction_count = len(transactions)
     
     for txn in transactions:
-        # Handle different bank formats
+        
         debit_fields = ['debit', 'withdrawal']
         credit_fields = ['credit', 'deposit']
         
-        # Check for debit amounts
+        
         for field in debit_fields:
             if field in txn and txn[field] and txn[field].strip():
                 try:
@@ -301,7 +301,7 @@ def extract_transaction_summary(transactions):
                 except:
                     pass
         
-        # Check for credit amounts
+        
         for field in credit_fields:
             if field in txn and txn[field] and txn[field].strip():
                 try:
@@ -310,11 +310,11 @@ def extract_transaction_summary(transactions):
                 except:
                     pass
         
-        # Special handling for Union Bank format (amount field with Dr/Cr indicators)
+       
         if 'amount' in txn and txn['amount'] and txn['amount'].strip():
             try:
                 amount_str = txn['amount'].replace(',', '').replace('₹', '').strip()
-                # Check if it's a debit (Dr) or credit (Cr)
+                
                 if 'Dr' in amount_str:
                     amount = float(amount_str.replace('Dr', '').strip())
                     total_debits += amount
@@ -322,7 +322,7 @@ def extract_transaction_summary(transactions):
                     amount = float(amount_str.replace('Cr', '').strip())
                     total_credits += amount
                 else:
-                    # If no indicator, assume it's a debit (negative amount)
+                    
                     amount = float(amount_str)
                     if amount < 0:
                         total_debits += abs(amount)
@@ -351,19 +351,19 @@ def extract_fields_from_pdf(pdf_bytes):
     if not text:
         return {"Error": "Could not extract text from PDF"}
 
-    # Detect bank
+    
     bank_name = detect_bank(text)
     results = {"Bank": bank_name}
     
-    # Extract bank-specific fields
+    
     bank_fields = extract_bank_specific_fields(text, bank_name)
     results.update(bank_fields)
     
-    # Parse transactions
+    
     transactions = parse_transactions(text, bank_name)
     if transactions:
         results["Transactions"] = transactions
-        # Add transaction summary
+        
         summary = extract_transaction_summary(transactions)
         results.update(summary)
     
@@ -420,11 +420,11 @@ def extract_fields_from_pdf(pdf_bytes):
                 if entity_name == "Current Balance":
                     results[entity_name] = f"₹{value}"
                 elif entity_name == "Statement Period":
-                    # Handle date range patterns
+                   
                     if "to" in value.lower() or "To" in value:
                         results[entity_name] = value
                     else:
-                        # Try to find the "to" part in the text
+                        
                         range_pattern = r"From[:\s]*([A-Za-z0-9 ,\-]+)\s*[Tt]o\s*([A-Za-z0-9 ,\-]+)"
                         range_match = re.search(range_pattern, text, re.IGNORECASE)
                         if range_match:
@@ -434,7 +434,7 @@ def extract_fields_from_pdf(pdf_bytes):
                 else:
                     results[entity_name] = value
 
-    # Ensure Bank is always present
+    
     if "Bank" not in results:
         results["Bank"] = "Unknown Bank"
 

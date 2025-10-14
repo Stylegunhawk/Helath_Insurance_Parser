@@ -11,14 +11,13 @@ import tempfile
 app = Flask(__name__)
 CORS(app)  
 
-# Configure upload folder
 UPLOAD_FOLDER = 'uploads'
 RESULTS_FOLDER = 'results'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(RESULTS_FOLDER, exist_ok=True)
 
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
-app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
+app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  
 
 @app.route('/')
 def index():
@@ -37,19 +36,15 @@ def upload_file():
             return jsonify({'error': 'No file selected'}), 400
         
         if file and file.filename.lower().endswith('.pdf'):
-            # Save uploaded file
             filename = f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{file.filename}"
             filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
             file.save(filepath)
             
-            # Read file bytes for parsing
             with open(filepath, 'rb') as f:
                 file_bytes = f.read()
             
-            # Parse the PDF
             results = extract_fields_from_pdf(file_bytes)
             
-            # Add metadata
             results["Parsing Metadata"] = {
                 "Parsed At": datetime.now().isoformat(),
                 "Original Filename": file.filename,
@@ -57,20 +52,17 @@ def upload_file():
                 "Parser Version": "2.0"
             }
             
-            # Ensure we have the 5 core entities
             core_entities = ["Bank", "Account Holder", "Account Number", "Branch", "Current Balance"]
             missing_entities = [entity for entity in core_entities if entity not in results]
             if missing_entities:
                 results["Parsing Notes"] = f"Missing entities: {', '.join(missing_entities)}"
             
-            # Save results
             results_filename = f"results_{filename.replace('.pdf', '.json')}"
             results_path = os.path.join(RESULTS_FOLDER, results_filename)
             
             with open(results_path, 'w', encoding='utf-8') as f:
                 json.dump(results, f, indent=2, ensure_ascii=False, default=str)
             
-            # Clean up uploaded file
             os.remove(filepath)
             
             return jsonify({
