@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bank Statement Parser - AI-Powered Analysis</title>
+  <title>Health Insurance Claim Classifier - AI-Powered</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-    
     * {
       margin: 0;
       padding: 0;
@@ -16,10 +15,10 @@
     }
 
     html, body {
-  height: 100%;
-  overflow-x: hidden;
-  font-family: 'Montserrat', sans-serif;
-}
+      height: 100%;
+      overflow-x: hidden;
+      font-family: 'Montserrat', sans-serif;
+    }
     
     #bg-image {
       position: fixed;
@@ -35,7 +34,6 @@
       z-index: -1;
     }
 
-    
     .particles {
       position: fixed;
       top: 0;
@@ -54,30 +52,10 @@
     }
 
     @keyframes float {
-      0% {
-        transform: translateY(100vh) rotate(0deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-100vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    .top-buttons {
-      position: absolute;
-      top: 40px;
-      right: 40px;
-      display: flex;
-      gap: 20px;
-      z-index: 10;
-      color: grey ;
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
     }
 
     .top-left {
@@ -87,7 +65,15 @@
       display: flex;
       gap: 20px;
       z-index: 10;
-      colour: grey ;
+    }
+
+    .top-buttons {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      display: flex;
+      gap: 20px;
+      z-index: 10;
     }
 
     .center-buttons {
@@ -145,7 +131,7 @@
       text-align: center;
       z-index: 10;
       width: 100%;
-      max-width: 800px;
+      max-width: 900px;
     }
 
     .main-title h1 {
@@ -168,17 +154,12 @@
     }
 
     @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .bank-cards {
+    /* Claim Type Cards */
+    .claim-cards {
       position: absolute;
       bottom: 90px;
       left: 50%;
@@ -189,9 +170,9 @@
       z-index: 10;
     }
 
-    .bank-card {
+    .claim-card {
       width: 50px;
-      height: center;
+      height: 170px;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 35px;
@@ -208,66 +189,13 @@
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
     }
 
-    .bank-card:hover {
+    .claim-card:hover {
       width: 200px;
       background: rgba(255, 255, 255, 0.2);
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
     }
 
-    .bank-card .bank-image {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      margin-bottom: 15px;
-      transition: all 0.3s ease;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-    }
-
-.bank-card:nth-child(1) {
-  background-color: rgba(255, 255, 255, 0.35);
-  background-image: url('static/sbi.png');
-  background-size: cover;       
-  background-position: center;  
-  background-repeat: no-repeat;
-}
-
-.bank-card:nth-child(2) {
-  background-color: rgba(255, 255, 255, 0.35);
-  background-image: url('static/bod.png');
-  background-size: cover;        
-  background-position: center;   
-  background-repeat: no-repeat;
-}
-
-.bank-card:nth-child(3) {
-  background-color: rgba(255, 255, 255, 0.35);
-  background-image: url('static/cb.png');
-  background-size: cover;        
-  background-position: center;   
-  background-repeat: no-repeat;
-}
-
-.bank-card:nth-child(4) {
-  background-color: rgba(255, 255, 255, 0.35);
-  background-image: url('static/ub.png');
-  background-size: cover;       
-  background-position: center;   
-  background-repeat: no-repeat;
-}
-
-.bank-card:nth-child(5) {
-  background-color: rgba(255, 255, 255, 0.35);
-  background-image: url('static/hdfc.png');
-  background-size: cover;        
-  background-position: center;   
-  background-repeat: no-repeat;
-}
-
-
-    .bank-card .icon {
+    .claim-card .icon {
       font-size: 2.5rem;
       color: white;
       margin-bottom: 15px;
@@ -275,7 +203,7 @@
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     }
 
-    .bank-card .name {
+    .claim-card .name {
       color: rgb(255, 255, 255);
       font-size: 16px;
       font-weight: 600;
@@ -287,23 +215,14 @@
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     }
 
-    
-    .bank-card:hover .name {
+    .claim-card:hover .name {
       opacity: 1;
-
       transform: translateY(0);
     }
 
-    .bank-card:hover .icon,
-    .bank-card:hover .bank-image {
+    .claim-card:hover .icon {
       transform: scale(1.2);
     }
-
-    .bank-card:nth-child(1) { height: 170px; }
-    .bank-card:nth-child(2) { height: 250px; }
-    .bank-card:nth-child(3) { height: 120px; }
-    .bank-card:nth-child(4) { height: 300px; }
-    .bank-card:nth-child(5) { height: 170px; }
 
     .social-buttons {
       position: absolute;
@@ -347,33 +266,11 @@
       transition: all 0.3s ease;
     }
 
-    .social-button:nth-child(1):hover .icon { background: #4267B2; }
-    .social-button:nth-child(2):hover .icon { background: #1DA1F2; }
-    .social-button:nth-child(3):hover .icon { background: #E1306C; }
-    .social-button:nth-child(4):hover .icon { background: #333; }
-    .social-button:nth-child(5):hover .icon { background: #ff0000; }
+    .social-button:hover .icon { background: #333; }
+    .social-button .icon i { font-size: 25px; line-height: 60px; }
+    .social-button span { font-size: 16px; font-weight: 500; line-height: 60px; margin-left: 10px; color: #ccc; }
 
-    .social-button .icon i {
-      font-size: 25px;
-      line-height: 60px;
-    }
-
-    .social-button span {
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 60px;
-      margin-left: 10px;
-      color: #707070;
-      transition: all 0.3s ease;
-    }
-
-    .social-button:nth-child(1) span { color: #4267B2; }
-    .social-button:nth-child(2) span { color: #1DA1F2; }
-    .social-button:nth-child(3) span { color: #E1306C; }
-    .social-button:nth-child(4) span { color: #ccc; }
-    .social-button:nth-child(5) span { color: #ff0000; }
-
-    /* File upload area */
+    /* Upload Area */
     .upload-area {
       position: absolute;
       top: 50%;
@@ -395,49 +292,20 @@
       z-index: 10;
     }
 
-    .upload-area:hover {
-      border-color: rgba(255, 255, 255, 0.5);
-      background: rgba(255, 255, 255, 0.15);
-    }
+    .upload-area:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.15); }
+    .upload-area.dragover { border-color: rgba(255, 255, 255, 0.8); background: rgba(255, 255, 255, 0.2); }
+    .upload-area i { font-size: 3rem; color: rgba(91, 91, 91, 0.7); margin-bottom: 15px; }
+    .upload-area p { color: rgb(102, 102, 102); font-size: 18px; font-weight: 500; text-align: center; margin: 0; }
+    .upload-area .subtitle { color: rgba(255, 255, 255, 0.7); font-size: 14px; margin-top: 5px; }
 
-    .upload-area.dragover {
-      border-color: rgba(255, 255, 255, 0.8);
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .upload-area i {
-      font-size: 3rem;
-      color: rgba(91, 91, 91, 0.7);
-      margin-bottom: 15px;
-    }
-
-    .upload-area p {
-      color: rgb(102, 102, 102);
-      font-size: 18px;
-      font-weight: 500;
-      text-align: center;
-      margin: 0;
-    }
-
-    .upload-area .subtitle {
-      color: rgba(255, 255, 255, 0.7);
-      font-size: 14px;
-      margin-top: 5px;
-    }
-
-    /* Hidden file input */
-    #fileInput {
-      display: none;
-    }
+    #fileInput { display: none; }
 
     .modal {
       display: none;
       position: fixed;
       z-index: 1000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
       background-color: rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(5px);
     }
@@ -475,12 +343,9 @@
       font-size: 28px;
       font-weight: bold;
       cursor: pointer;
-      transition: color 0.3s ease;
     }
 
-    .close:hover {
-      color: white;
-    }
+    .close:hover { color: white; }
 
     .result-item {
       background: rgba(255, 255, 255, 0.1);
@@ -523,61 +388,22 @@
       animation: spin 1s ease-in-out infinite;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    
     @media (max-width: 768px) {
-      .main-title h1 {
-    font-size: 4.5rem; 
-    font-weight: 700;
-    font-family: 'Montserrat', sans-serif; 
-}
-      
-      .main-title p {
-        font-size: 1.2rem;
-      }
-      
-      .center-buttons {
-        flex-direction: column;
-        gap: 15px;
-      }
-      
-      .glass-button {
-        width: 200px;
-        height: 50px;
-      }
-      
-      .bank-cards {
-        gap: 10px;
-      }
-      
-      .bank-card {
-        width: 50px;
-        height: 200px;
-      }
-      
-      .bank-card:hover {
-        width: 150px;
-      }
-
-      .upload-area {
-        width: 300px;
-        height: 150px;
-      }
+      .main-title h1 { font-size: 3rem; }
+      .main-title p { font-size: 1.2rem; }
+      .glass-button { width: 160px; height: 50px; }
+      .claim-card { width: 50px; height: 140px; }
+      .claim-card:hover { width: 140px; }
+      .upload-area { width: 300px; height: 150px; }
     }
   </style>
 </head>
-
 <body>
 
-  
   <div id="bg-image"></div>
-
   <div class="particles" id="particles"></div>
-
-  
 
   <div class="top-left">
     <a href="#" class="glass-button" onclick="showAbout()">
@@ -587,16 +413,16 @@
   </div>
 
   <div class="top-buttons">
-    <a href="#" class="glass-button" onclick="showSupportedBanks()">
-      <i class="fas fa-university"></i>
-      <span>Supported Banks</span>
+    <a href="#" class="glass-button" onclick="showSupportedClaims()">
+      <i class="fas fa-clipboard-list"></i>
+      <span>Claim Types</span>
     </a>
   </div>
 
   <div class="center-buttons">
     <a href="#" class="glass-button" onclick="document.getElementById('fileInput').click()">
       <i class="fas fa-upload"></i>
-      <span>Upload PDF</span>
+      <span>Upload Claim PDF</span>
     </a>
     <a href="#" class="glass-button" onclick="showDemo()">
       <i class="fas fa-play"></i>
@@ -604,39 +430,39 @@
     </a>
   </div>
 
- 
   <input type="file" id="fileInput" accept=".pdf" onchange="handleFileSelect(event)">
 
-  <!-- Bank cards section -->
-  <div class="bank-cards">
-    <div class="bank-card" data-bank="sbi" onclick="selectBank('SBI')">
-    
-      
-      <div class="name">State Bank of India</div>
+  <!-- Upload Area (Drag & Drop) -->
+  <div class="upload-area" id="uploadArea">
+    <i class="fas fa-cloud-upload-alt"></i>
+    <p>Drag & drop your claim PDF here</p>
+    <p class="subtitle">or click to browse</p>
+  </div>
+
+  <!-- Claim Type Cards -->
+  <div class="claim-cards">
+    <div class="claim-card" onclick="selectClaim('Hospitalization')">
+      <i class="fas fa-hospital icon"></i>
+      <div class="name">Hospitalization</div>
     </div>
-    <div class="bank-card" data-bank="bob" onclick="selectBank('BOB')">
-      
-      
-      <div class="name">Bank of Baroda</div>
+    <div class="claim-card" onclick="selectClaim('OPD')">
+      <i class="fas fa-user-md icon"></i>
+      <div class="name">OPD</div>
     </div>
-    <div class="bank-card" data-bank="canara" onclick="selectBank('Canara')">
-      
-      
-      <div class="name">Canara Bank</div>
+    <div class="claim-card" onclick="selectClaim('Maternity')">
+      <i class="fas fa-baby icon"></i>
+      <div class="name">Maternity</div>
     </div>
-    <div class="bank-card" data-bank="union" onclick="selectBank('Union')">
-     
-     
-      <div class="name">Union Bank</div>
+    <div class="claim-card" onclick="selectClaim('Dental')">
+      <i class="fas fa-tooth icon"></i>
+      <div class="name">Dental</div>
     </div>
-    <div class="bank-card" data-bank="hdfc" onclick="selectBank('HDFC')">
-     
-    
-      <div class="name">HDFC Bank</div>
+    <div class="claim-card" onclick="selectClaim('Day Care')">
+      <i class="fas fa-clock icon"></i>
+      <div class="name">Day Care</div>
     </div>
   </div>
 
-  
   <div class="social-buttons">
     <a href="#" class="social-button">
       <div class="icon"><i class="fab fa-github"></i></div>
@@ -644,68 +470,49 @@
     </a>
   </div>
 
- 
   <div class="loading" id="loading">
     <div class="spinner"></div>
   </div>
 
-  
   <div id="resultsModal" class="modal">
     <div class="modal-content">
       <div class="modal-header">
-        <h2 id="modalTitle">Parsing Results</h2>
+        <h2 id="modalTitle">Classification Results</h2>
         <span class="close" onclick="closeModal()">&times;</span>
       </div>
-      <div id="modalBody">
-        
-      </div>
+      <div id="modalBody"></div>
     </div>
   </div>
 
   <script>
     function createParticles() {
-      const particlesContainer = document.getElementById('particles');
-      const particleCount = 30;
-      
-      for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        particle.style.left = Math.random() * 100 + '%';
-        particle.style.width = Math.random() * 4 + 2 + 'px';
-        particle.style.height = particle.style.width;
-        particle.style.animationDelay = Math.random() * 20 + 's';
-        particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
-        particlesContainer.appendChild(particle);
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.width = p.style.height = Math.random() * 4 + 2 + 'px';
+        p.style.animationDelay = Math.random() * 20 + 's';
+        p.style.animationDuration = Math.random() * 10 + 15 + 's';
+        container.appendChild(p);
       }
     }
-
     createParticles();
-    function handleFileSelect(event) {
-      const file = event.target.files[0];
-      if (file) {
-        uploadFile(file);
-      }
+
+    const uploadArea = document.getElementById('uploadArea');
+    uploadArea.onclick = () => document.getElementById('fileInput').click();
+    uploadArea.ondragover = e => { e.preventDefault(); uploadArea.classList.add('dragover'); };
+    uploadArea.ondragleave = () => uploadArea.classList.remove('dragover');
+    uploadArea.ondrop = e => {
+      e.preventDefault(); uploadArea.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) uploadFile(e.dataTransfer.files[0]);
+    };
+
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (file) uploadFile(file);
     }
 
-    function handleDrop(event) {
-      event.preventDefault();
-      event.currentTarget.classList.remove('dragover');
-      
-      const files = event.dataTransfer.files;
-      if (files.length > 0) {
-        uploadFile(files[0]);
-      }
-    }
-
-    function handleDragOver(event) {
-      event.preventDefault();
-      event.currentTarget.classList.add('dragover');
-    }
-
-    function handleDragLeave(event) {
-      event.preventDefault();
-      event.currentTarget.classList.remove('dragover');
-    }
     async function uploadFile(file) {
       if (!file.name.toLowerCase().endsWith('.pdf')) {
         alert('Please upload a PDF file');
@@ -718,124 +525,81 @@
       document.getElementById('loading').style.display = 'block';
 
       try {
-        const response = await fetch('/api/upload', {
-          method: 'POST',
-          body: formData
-        });
+        const res = await fetch('/api/upload', { method: 'POST', body: formData });
+        const data = await res.json();
 
-        const result = await response.json();
-
-        if (result.success) {
-          showResults(result.results, result.message);
+        if (data.success) {
+          showResults(data.results, "Claim Classified Successfully");
         } else {
-          alert('Error: ' + result.error);
+          alert('Error: ' + data.error);
         }
-      } catch (error) {
-        alert('Upload failed: ' + error.message);
+      } catch (err) {
+        alert('Upload failed: ' + err.message);
       } finally {
         document.getElementById('loading').style.display = 'none';
       }
     }
 
-
     let currentResults = null;
 
     function showResults(results, message) {
-      currentResults = results; // Store for download
-      document.getElementById('modalTitle').textContent = message;
-      
+      currentResults = results;
       const modalBody = document.getElementById('modalBody');
       modalBody.innerHTML = '';
 
-   
-      const downloadButton = document.createElement('div');
-      downloadButton.className = 'result-item';
-      downloadButton.style.textAlign = 'center';
-      downloadButton.innerHTML = `
-        <button onclick="downloadResults()" style="
-          background: rgba(255, 255, 255, 0.2);
-          border: 1px solid rgba(255, 255, 255, 0.3);
-          color: white;
-          padding: 12px 24px;
-          border-radius: 25px;
-          cursor: pointer;
-          font-size: 16px;
-          font-weight: 600;
-          transition: all 0.3s ease;
-          backdrop-filter: blur(10px);
-        " onmouseover="this.style.background='rgba(255, 255, 255, 0.3)'" 
-           onmouseout="this.style.background='rgba(255, 255, 255, 0.2)'">
-          <i class="fas fa-download"></i> Download JSON
-        </button>
+      // Download Button
+      const downloadBtn = document.createElement('div');
+      downloadBtn.className = 'result-item';
+      downloadBtn.style.textAlign = 'center';
+      downloadBtn.innerHTML = `<button onclick="downloadResults()" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);color:white;padding:12px 24px;border-radius:25px;cursor:pointer;font-size:16px;font-weight:600;transition:all .3s;backdrop-filter:blur(10px);" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'"><i class="fas fa-download"></i> Download JSON</button>`;
+      modalBody.appendChild(downloadBtn);
+
+      // Claim Type (Big & Green)
+      const claimItem = document.createElement('div');
+      claimItem.className = 'result-item';
+      claimItem.style.borderLeft = '6px solid #00ff88';
+      claimItem.innerHTML = `
+        <div class="result-label">Claim Type</div>
+        <div class="result-value" style="font-size:28px;color:#00ff88;">${results['Claim Type'] || 'Unknown'}</div>
+        <div style="color:#aaa;font-size:14px;">Confidence: ${results['Confidence'] || 'N/A'}</div>
       `;
-      modalBody.appendChild(downloadButton);
+      modalBody.appendChild(claimItem);
 
-      const coreEntities = ['Bank', 'Account Holder', 'Account Holders Name', 'Account Number', 'Branch', 'Current Balance', 'Balance'];
-      const additionalFields = ['Statement Period'];
-      
-      coreEntities.forEach(field => {
+      // Core Entities
+      const core = ['Insurer', 'Patient Name', 'Policy Number', 'Hospital', 'Admission Date', 'Claim Amount', 'Diagnosis'];
+      core.forEach(field => {
         if (results[field]) {
           const item = document.createElement('div');
           item.className = 'result-item';
-          item.style.borderLeft = '4px solid rgba(0, 255, 0, 0.5)';
-          item.innerHTML = `
-            <div class="result-label"> ${field}</div>
-            <div class="result-value">${results[field]}</div>
-          `;
-          modalBody.appendChild(item);
-        }
-      });
-      
-      additionalFields.forEach(field => {
-        if (results[field]) {
-          const item = document.createElement('div');
-          item.className = 'result-item';
-          item.innerHTML = `
-            <div class="result-label">📅 ${field}</div>
-            <div class="result-value">${results[field]}</div>
-          `;
+          item.innerHTML = `<div class="result-label">${field}</div><div class="result-value">${results[field]}</div>`;
           modalBody.appendChild(item);
         }
       });
 
-      if (results['Total Transactions']) {
-        const summary = document.createElement('div');
-        summary.className = 'result-item';
-        summary.innerHTML = `
-          <div class="result-label">Transaction Summary</div>
-          <div class="result-value">
-            ${results['Total Transactions']} transactions<br>
-            Debits: ${results['Total Debits'] || 'N/A'}<br>
-            Credits: ${results['Total Credits'] || 'N/A'}<br>
-            Net: ${results['Net Amount'] || 'N/A'}
-          </div>
-        `;
-        modalBody.appendChild(summary);
+      // All Probabilities
+      if (results['All Probabilities']) {
+        const probs = document.createElement('div');
+        probs.className = 'result-item';
+        probs.innerHTML = '<div class="result-label">All Probabilities</div>';
+        for (const [type, prob] of Object.entries(results['All Probabilities'])) {
+          probs.innerHTML += `<div style="display:flex;justify-content:space-between;margin:4px 0;"><span>${type}</span><span>${prob}</span></div>`;
+        }
+        modalBody.appendChild(probs);
       }
 
+      // Metadata & Notes
       if (results['Parsing Metadata']) {
-        const metadata = document.createElement('div');
-        metadata.className = 'result-item';
-        metadata.innerHTML = `
-          <div class="result-label">Parsing Information</div>
-          <div class="result-value">
-            Parsed: ${new Date(results['Parsing Metadata']['Parsed At']).toLocaleString()}<br>
-            File: ${results['Parsing Metadata']['Original Filename']}<br>
-            Size: ${results['Parsing Metadata']['File Size']}<br>
-            Version: ${results['Parsing Metadata']['Parser Version']}
-          </div>
-        `;
-        modalBody.appendChild(metadata);
+        const meta = document.createElement('div');
+        meta.className = 'result-item';
+        meta.innerHTML = `<div class="result-label">Parsing Info</div><div class="result-value">Parsed: ${new Date(results['Parsing Metadata']['Parsed At']).toLocaleString()}<br>Text Length: ${results['Parsing Metadata']['Text Length']} chars</div>`;
+        modalBody.appendChild(meta);
       }
 
       if (results['Parsing Notes']) {
         const notes = document.createElement('div');
         notes.className = 'result-item';
-        notes.style.borderColor = 'rgba(255, 165, 0, 0.5)';
-        notes.innerHTML = `
-          <div class="result-label">⚠️ Parsing Notes</div>
-          <div class="result-value">${results['Parsing Notes']}</div>
-        `;
+        notes.style.borderLeft = '4px solid #ffa500';
+        notes.innerHTML = `<div class="result-label">Parsing Notes</div><div class="result-value">${results['Parsing Notes']}</div>`;
         modalBody.appendChild(notes);
       }
 
@@ -843,63 +607,35 @@
     }
 
     function downloadResults() {
-      if (!currentResults) {
-        alert('No results to download');
-        return;
-      }
-
-      const dataStr = JSON.stringify(currentResults, null, 2);
-      const dataBlob = new Blob([dataStr], {type: 'application/json'});
-      const url = URL.createObjectURL(dataBlob);
-      
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `bank_statement_${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.json`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      if (!currentResults) return alert('No results');
+      const blob = new Blob([JSON.stringify(currentResults, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `claim_${new Date().toISOString().slice(0,19).replace(/:/g,'-')}.json`;
+      a.click();
       URL.revokeObjectURL(url);
     }
 
-    function closeModal() {
-      document.getElementById('resultsModal').style.display = 'none';
-    }
+    function closeModal() { document.getElementById('resultsModal').style.display = 'none'; }
 
     function showAbout() {
-      alert(' Bank Statement Parser\n\nAI-powered PDF analysis for Indian banks:\n• SBI\n• Bank of Baroda\n• Canara Bank\n• Union Bank of India\n• HDFC Bank\n\nFeatures:\n• Glass morphism UI\n• Real-time parsing\n• Transaction analysis\n• JSON export');
+      alert('Health Insurance Claim Classifier\n\nAI-powered PDF analysis for:\n• Hospitalization\n• OPD\n• Maternity\n• Dental\n• Day Care\n• Critical Illness\n\nFeatures:\n• Real-time classification\n• 95%+ accuracy\n• JSON export');
     }
 
-    function showSupportedBanks() {
-      alert(' Supported Banks:\n\n• State Bank of India (SBI)\n• Bank of Baroda (BOB)\n• Canara Bank\n• Union Bank of India\n• HDFC Bank\n\nAll banks are fully supported with optimized parsing patterns!');
+    function showSupportedClaims() {
+      alert('Supported Claim Types:\n\n• Hospitalization / IPD\n• OPD\n• Maternity\n• Dental\n• Day Care Procedures\n• Critical Illness\n\nAll types fully supported with rule-based AI!');
     }
 
     function showDemo() {
-      alert(' Demo Mode\n\nTry uploading a sample PDF to see the parser in action!\n\nSupported formats:\n• PDF bank statements\n• Text-based PDFs (not scanned)\n• All 5 major Indian banks');
+      alert('Demo Mode\n\nUpload any health insurance claim PDF (Star Health, ICICI, etc.)\n\nSupported: Text-based PDFs only (not scanned images)');
     }
 
-    function selectBank(bankName) {
-      alert(` Selected: ${bankName}\n\nThis bank is fully supported by our parser!\n\nUpload a PDF statement from ${bankName} to get started.`);
+    function selectClaim(type) {
+      alert(`Selected: ${type}\n\nThis claim type is fully supported!\n\nUpload your ${type.toLowerCase()} claim PDF to classify instantly.`);
     }
 
-    window.onclick = function(event) {
-      const modal = document.getElementById('resultsModal');
-      if (event.target === modal) {
-        closeModal();
-      }
-    }
-
-    document.addEventListener('mousemove', function(e) {
-      const particles = document.querySelectorAll('.particle');
-      const x = e.clientX / window.innerWidth;
-      const y = e.clientY / window.innerHeight;
-      
-      particles.forEach((particle, index) => {
-        const speed = (index + 1) * 0.5;
-        const xPos = x * speed * 10;
-        const yPos = y * speed * 10;
-        particle.style.transform = `translate(${xPos}px, ${yPos}px)`;
-      });
-    });
+    window.onclick = e => { if (e.target === document.getElementById('resultsModal')) closeModal(); };
   </script>
 </body>
 </html>

@@ -1,72 +1,50 @@
-#  Bank Statement Parser - AI-Powered Analysis
+# Health Insurance Claim Classifier - AI-Powered Analysis
 
-A beautiful, modern bank statement parser with **glass morphism UI** designed for **5 major Indian banks** and **credit cards**. Features drag & drop upload, real-time parsing, comprehensive entity extraction, and professional results display.
+A **beautiful, modern health insurance claim classifier** with **glass morphism UI**, designed for **Indian & international insurers**. Supports **Hospitalization, OPD, Maternity, Dental, Day Care, and Critical Illness** claims.
 
-##  Features
+Features **drag & drop upload**, **real-time AI classification**, **entity extraction**, **confidence scoring**, and **professional JSON export**.
 
+---
 
+## Features
 
-###  **Supported Institutions**
-- **State Bank of India (SBI)**
-- **Bank of Baroda**
-- **Canara Bank**
-- **Union Bank of India**
-- **HDFC Bank**
-- **Credit Card Statements** (Visa, Mastercard, etc.)
+### Supported Claim Types
+- **Hospitalization / IPD**
+- **OPD / Outpatient**
+- **Maternity & Delivery**
+- **Dental**
+- **Day Care Procedures**
+- **Critical Illness**
 
-###  **Core Functionality**
-- **Automatic institution detection** from PDF content
-- **5 Core Entity Extraction** (Bank, Account Holder, Account Number, Branch, Current Balance)
-- **Enhanced pattern matching** with fallback extraction
-- **Transaction parsing** with dates, descriptions, amounts
-- **Transaction summaries** (totals, counts, net amounts)
-- **JSON export** with metadata and parsing information
-- **Missing entity detection** with helpful notes
+### Supported Insurers (Auto-Detected)
+- Star Health
+- ICICI Lombard
+- HDFC Ergo
+- Bajaj Allianz
+- Niva Bupa (Max Bupa)
+- Medicare / Medicaid (CMS-1500)
+- Blue Cross / Blue Shield
 
-##  Quick Start
+### Core Functionality
+- **AI-powered claim type detection** with **confidence score**
+- **8 Core Entity Extraction**:
+  - Insurer
+  - Patient Name
+  - Policy Number
+  - Hospital
+  - Admission Date
+  - Discharge Date
+  - Diagnosis
+  - Claim Amount
+- **All probability scores** (Hospitalization: 96%, OPD: 12%, etc.)
+- **JSON export** with metadata, raw text, and parsing notes
+- **Missing field detection** with clear warnings
+- **Supports CMS-1500** (US) and **Indian claim forms**
+
+---
+
+## Quick Start
 
 ### **1. Install Dependencies**
 ```bash
 pip install -r requirements.txt
-```
-
-### **2. Run the Application**
-```bash
-python run_app.py
-```
-Choose option 1 for the beautiful HTML UI!
-
-### **3. Open Browser**
-Navigate to: **http://localhost:5000**
-
-### **4. Upload & Parse**
-- Drag & drop your PDF or click to browse
-- View all 5 core entities with visual indicators
-- Download results as JSON with one click
-
-## 📁 Project Structure
-
-```
-bank-statement-parser/
-├── app_backend.py          # Flask backend server
-├── templates/
-│   └── index.html          # Beautiful HTML UI
-├── static/                 # Images and assets
-├── parser.py               # Core parsing logic
-├── run_app.py              # Application launcher
-├── requirements.txt        # Python dependencies
-└── README.md              # This file
-```
-
-##  Usage
-
-1. **Upload**: Drag & drop or click to upload PDF (bank statement or credit card)
-2. **Parse**: Automatic institution detection and comprehensive data extraction
-3. **View**: Beautiful modal with all 5 core entities and visual indicators
-4. **Download**: One-click JSON export with metadata and parsing information
-5. **Review**: Check parsing notes for any missing entities
-
-
-
-
-
